@@ -1188,9 +1188,9 @@ a.card3:focus {
 
 /* Imagen vertical tipo celular en el bloque "split" */
 .split-media.portrait {
-  flex: 0 0 360px;
+  flex: 0 0 320px;
   /* ancho fijo estilo teléfono (ajusta 300–420px) */
-  max-width: 360px;
+  max-width: 320px;
 }
 
 .split-media.portrait img {
@@ -1299,12 +1299,15 @@ a.card3:focus {
   /* mismo radio que uses en la imagen */
   overflow: visible;
   /* para que el halo no se recorte */
+  display: inline-block;
+  width: fit-content;
 }
 
 .split-media.glow-blue img {
   display: block;
   width: 100%;
-  border-radius: inherit;
+  height: auto;
+  border-radius: 16px;
   /* la imagen mantiene las esquinas */
 }
 
@@ -1312,9 +1315,11 @@ a.card3:focus {
 .split-media.glow-blue::after {
   content: "";
   position: absolute;
-  inset: -4px;
-  /* “crece” un poco hacia afuera */
-  border-radius: inherit;
+  top: -4px;
+  left: -4px;
+  right: -4px;
+  bottom: -4px;
+  border-radius: 20px;
   pointer-events: none;
   box-shadow:
     0 0 0 3px #2aa5ff,
@@ -1325,6 +1330,23 @@ a.card3:focus {
     0 0 48px rgba(42, 165, 255, .35);
   /* halo 2 */
 }
+
+/* Corrección específica para portrait + glow-blue */
+.split-media.portrait.glow-blue {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.split-media.portrait.glow-blue img {
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  aspect-ratio: 9 / 20;
+  object-fit: cover;
+}
+
+
 
 /* Contorno/halo blanco (igual que el azul, pero blanco) */
 .split-media.glow-white {
@@ -4455,5 +4477,140 @@ section:last-of-type {
 
   .support-sub {
     font-size: 11px;
+  }
+}
+
+/* ===== Variante WhatsApp (verde) ===== */
+.btn-whatsapp {
+  border: 2px solid rgba(37, 211, 102, 0.6);
+  background: linear-gradient(135deg, rgba(18, 140, 60, 0.95) 0%, rgba(37, 211, 102, 0.9) 100%);
+  box-shadow:
+    0 0 20px rgba(37, 211, 102, 0.5),
+    0 0 40px rgba(37, 211, 102, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  animation: whatsappGlow 2s infinite;
+}
+
+.btn-whatsapp:hover {
+  box-shadow:
+    0 0 30px rgba(37, 211, 102, 0.7),
+    0 0 60px rgba(37, 211, 102, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+@keyframes whatsappGlow {
+
+  0%,
+  100% {
+    box-shadow:
+      0 0 20px rgba(37, 211, 102, 0.5),
+      0 0 40px rgba(37, 211, 102, 0.3),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+
+  50% {
+    box-shadow:
+      0 0 30px rgba(37, 211, 102, 0.7),
+      0 0 60px rgba(37, 211, 102, 0.5),
+      inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  }
+}
+
+/* ===== Correcciones para Safari iOS ===== */
+/* Forzar que los elementos flex no colapsen ni se superpongan */
+@supports (-webkit-touch-callout: none) {
+
+  /* Solo Safari iOS */
+  .split {
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-box-orient: horizontal;
+    -webkit-box-direction: normal;
+    -webkit-flex-direction: row;
+    flex-direction: row;
+    -webkit-flex-wrap: nowrap;
+    flex-wrap: nowrap;
+  }
+
+  .split.invert {
+    -webkit-box-orient: horizontal;
+    -webkit-box-direction: reverse;
+    -webkit-flex-direction: row-reverse;
+    flex-direction: row-reverse;
+  }
+
+  .split-media {
+    -webkit-box-flex: 1;
+    -webkit-flex: 1 1 auto;
+    flex: 1 1 auto;
+    max-width: 50%;
+    position: relative;
+    z-index: 1;
+  }
+
+  .split-content {
+    -webkit-box-flex: 1;
+    -webkit-flex: 1 1 auto;
+    flex: 1 1 auto;
+    max-width: 50%;
+    position: relative;
+    z-index: 2;
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
+  }
+
+  .split-media img {
+    width: 100%;
+    height: auto;
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
+  }
+
+  /* En móviles, apilar verticalmente */
+  @media (max-width: 960px) {
+
+    .split,
+    .split.invert {
+      -webkit-box-orient: vertical;
+      -webkit-box-direction: normal;
+      -webkit-flex-direction: column;
+      flex-direction: column;
+    }
+
+    .split-media,
+    .split-content {
+      max-width: 100%;
+      width: 100%;
+    }
+
+    .split-media {
+      margin-bottom: 16px;
+    }
+  }
+}
+
+/* Fallback adicional para iOS más antiguos */
+.split-media,
+.split-content {
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  -webkit-transform: translate3d(0, 0, 0);
+  transform: translate3d(0, 0, 0);
+}
+
+/* Asegurar que las imágenes no crezcan más de lo necesario */
+.split-media.port img,
+.split-media.portrait img {
+  max-height: 400px;
+  width: auto;
+  margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+
+  .split-media.port img,
+  .split-media.portrait img {
+    max-height: 320px;
   }
 }
