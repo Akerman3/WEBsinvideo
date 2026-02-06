@@ -10,7 +10,8 @@
   <meta name="description"
     content="Calcula aluminio en segundos: ventanas, puertas y perfiles con cortes optimizados y resultados precisos listos para trabajar.">
   <link rel="canonical" href="https://al-calculadora.vercel.app/">
-  <meta name="robots" content="index,follow" />
+  <!-- IMPORTANTE: noindex para no afectar el sitio principal -->
+  <meta name="robots" content="noindex, nofollow" />
 
   <!-- Favicons -->
   <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png?v=2">
@@ -101,34 +102,21 @@
 
       <!-- Video de introducción (Solo Play) -->
       <div class="hero-video" id="heroVideoContainer">
-        <video id="heroVideo" playsinline preload="metadata" disablePictureInPicture>
-          <source src="mdia/Introduccion.mp4" type="video/mp4">
-          Tu navegador no soporta la reproducción de video.
-        </video>
-        <!-- Botón de play personalizado -->
-        <button class="video-play-btn" id="videoPlayBtn" aria-label="Reproducir video">
-          <svg viewBox="0 0 24 24" fill="currentColor">
-            <path d="M8 5v14l11-7z" />
-          </svg>
-        </button>
-        <!-- Barra de progreso personalizada -->
-        <div class="video-progress-container" id="videoProgressContainer">
-          <div class="video-progress-bar" id="videoProgressBar"></div>
-        </div>
+        <iframe id="heroVideo" width="853" height="480" src="https://www.youtube.com/embed/PDgpTZtjdww"
+          title="5 de febrero de 2026" frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
       </div>
 
-      <!-- Texto indicativo previo al botón -->
-      <div id="ctaVideoHint" class="cta-video-hint">
-        🔥El botón para descargar aparecerá aquí al finalizar este corto video🔗☝️
-      </div>
 
-      <!-- Botón Jelly dinámico (aparece al min 4:04) -->
-      <div id="ctaVideoContainer" class="cta-video-wrapper">
+      <!-- Botón de Google Play permanente con efecto pulsante -->
+      <div class="google-play-container">
         <a href="https://play.google.com/store/apps/details?id=com.alcalculadora.app" target="_blank" rel="noopener"
-          class="Btn-jelly">
-          Descargar App 📲
+          class="google-play-btn">
+          <img src="img/icono-googleplay.jpg" alt="Descargar en Google Play">
         </a>
       </div>
+
 
       <div class="logo-text">AL</div>
       <div class="title-underline"></div>

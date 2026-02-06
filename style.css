@@ -174,11 +174,11 @@ body {
   }
 }
 
+/* Estilos para video local (legacy) */
 .hero-video video {
   width: 100%;
   display: block;
   border-radius: 12px;
-  /* Un poco menos en móvil se ve mejor */
   border: 3px solid rgba(42, 165, 255, 0.8);
   box-shadow:
     0 0 20px rgba(42, 165, 255, 0.4),
@@ -186,27 +186,67 @@ body {
   transition: transform 0.3s ease;
   background: #000;
   outline: none;
+  animation: videoGlow 3s infinite ease-in-out;
+}
+
+.hero-video:hover video {
+  transform: scale(1.01);
+}
+
+/* Estilos para iframe de YouTube */
+.hero-video iframe {
+  width: 100%;
+  display: block;
+  border-radius: 12px;
+  border: none;
+  background: #000;
+  outline: none;
+  /* Borde blanco con resplandor sutil */
+  box-shadow:
+    0 0 0 3px rgba(255, 255, 255, 0.7),
+    0 0 20px rgba(255, 255, 255, 0.3),
+    0 0 40px rgba(255, 255, 255, 0.15),
+    0 10px 30px rgba(0, 0, 0, 0.4);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hero-video:hover iframe {
+  transform: scale(1.02);
+  box-shadow:
+    0 0 0 4px rgba(255, 255, 255, 0.9),
+    0 0 30px rgba(255, 255, 255, 0.5),
+    0 0 60px rgba(255, 255, 255, 0.25),
+    0 15px 50px rgba(0, 0, 0, 0.6);
+}
+
+/* Responsive: Fix para móviles - mantener aspect ratio 16:9 */
+@media (max-width: 767px) {
+  .hero-video iframe {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
 }
 
 @media (min-width: 768px) {
-  .hero-video video {
+  .hero-video iframe {
     border-radius: 20px;
-  }
-
-  @media (min-width: 1024px) {
-    .tagline {
-      margin-top: 25px;
-      margin-bottom: 25px;
-    }
-
-    .hero-video {
-      margin-top: 0;
-      margin-bottom: 40px;
-    }
   }
 }
 
-/* Efecto de resplandor pulsante */
+@media (min-width: 1024px) {
+  .tagline {
+    margin-top: 25px;
+    margin-bottom: 25px;
+  }
+
+  .hero-video {
+    margin-top: 0;
+    margin-bottom: 40px;
+  }
+}
+
+/* Efecto de resplandor pulsante (legacy para video) */
 @keyframes videoGlow {
   0% {
     box-shadow: 0 0 15px rgba(42, 165, 255, 0.5), 0 0 30px rgba(42, 165, 255, 0.2);
@@ -219,14 +259,6 @@ body {
   100% {
     box-shadow: 0 0 15px rgba(42, 165, 255, 0.5), 0 0 30px rgba(42, 165, 255, 0.2);
   }
-}
-
-.hero-video video {
-  animation: videoGlow 3s infinite ease-in-out;
-}
-
-.hero-video:hover video {
-  transform: scale(1.01);
 }
 
 /* Botón de Play Personalizado */
@@ -370,6 +402,58 @@ body {
     transform: scale(1.02);
     box-shadow: 0 0 30px rgba(255, 187, 0, 0.4), 0 15px 40px rgba(0, 0, 0, 0.5);
     border-color: rgba(255, 204, 0, 0.8);
+  }
+}
+
+/* ===== Botón de Google Play Permanente ===== */
+.google-play-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 10px;
+  margin-bottom: 40px;
+  width: 100%;
+}
+
+.google-play-btn {
+  display: block;
+  text-decoration: none;
+  animation: googlePlayPulse 2s infinite ease-in-out;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.google-play-btn img {
+  display: block;
+  height: 70px;
+  width: auto;
+  max-width: 100%;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.4));
+}
+
+.google-play-btn:hover {
+  transform: scale(1.08);
+}
+
+@keyframes googlePlayPulse {
+
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+/* Responsive para móviles */
+@media (max-width: 480px) {
+  .google-play-btn img {
+    height: 60px;
+  }
+
+  .google-play-container {
+    margin-bottom: 30px;
   }
 }
 
@@ -687,6 +771,8 @@ body {
     margin: 0 10px;
   }
 }
+
+
 
 /* ===== Mensaje encima del botón (descarga) ===== */
 .download-hint {
